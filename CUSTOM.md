@@ -64,7 +64,13 @@ git tag -l 'v*' --sort=-creatordate | head -3
 git switch custom/thai-no-ads
 ```
 
-ใช้ tag ล่าสุดจากคำสั่งด้านบนแทน `vX.Y.Z` ในสองบรรทัดนี้:
+ดูว่า branch ของเรามี release ไหนอยู่แล้ว:
+
+```bash
+git describe --tags --abbrev=0 --match 'v*' custom/thai-no-ads
+```
+
+ถ้า tag ล่าสุดของต้นทางตรงกับที่ branch มีอยู่แล้ว แปลว่ายังไม่มี release ใหม่ **ไม่ต้อง merge อะไร** แจ้งว่ายังเป็นเวอร์ชันเดิม (`main` ซิงค์ไปแล้วก็ไม่เป็นไร เพราะ `main` เป็นแค่สำเนาของต้นทาง) ถ้ามี tag ใหม่กว่า ใช้ tag นั้นแทน `vX.Y.Z` ในสองบรรทัดนี้:
 
 ```bash
 python3 packaging/sync-guard.py vX.Y.Z
