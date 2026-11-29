@@ -42,7 +42,7 @@ git config merge.ours.driver true
 
 1. กด **Sync fork** บนหน้า GitHub ของ fork ตอนที่เลือก branch `main` อยู่
 2. commit งานที่ค้างอยู่บน `custom/thai-no-ads` ให้เรียบร้อย
-3. ดึง `main` ลงเครื่อง แล้ว merge เข้า branch ของเรา:
+3. ดึง `main` ลงเครื่องให้ตรงกับต้นทาง แต่ **merge เฉพาะ release เข้า branch ของเรา ห้าม merge `main`** (ตั้งแต่ 2026-11-29) เพราะ `main` ของต้นทางเป็นที่พัฒนา มีของที่ยังไม่ออก release เช่นหน้าจอชุดใหม่ที่ยังเบียดและตัดคำ ส่วน release (tag `vX.Y.Z` จาก branch `release` ของต้นทาง) คือตัวที่เขาปล่อยให้ใช้งานจริง:
 
 ```bash
 git switch main
@@ -53,20 +53,32 @@ git pull --ff-only origin main
 ```
 
 ```bash
-git switch custom/thai-no-ads
+git fetch upstream --tags
 ```
 
 ```bash
-python3 packaging/sync-guard.py main
+git tag -l 'v*' --sort=-creatordate | head -3
+```
+
+```bash
+git switch custom/thai-no-ads
+```
+
+ใช้ tag ล่าสุดจากคำสั่งด้านบนแทน `vX.Y.Z` ในสองบรรทัดนี้:
+
+```bash
+python3 packaging/sync-guard.py vX.Y.Z
 ```
 
 ถ้า guard ไม่ผ่าน ห้ามรันบรรทัดถัดไป ให้ไปอ่านหัวข้อ "ถ้าใบอนุญาตของต้นทางเปลี่ยน" ด้านล่าง ถ้าผ่านค่อย merge:
 
 ```bash
-git merge main
+git merge vX.Y.Z
 ```
 
 ถ้า `--ff-only` ไม่ผ่าน แปลว่ามี commit อื่นอยู่บน `main` ให้หยุดดูก่อนว่าเป็น commit อะไร
+
+งานที่ปรับหน้าจอชุดใหม่ของต้นทางไว้แล้ว (ระยะห่าง, Inter นำหน้าเมื่อเป็นภาษาไทย, หัวแผงไม่ชิดขอบ) เก็บอยู่ที่ branch `custom/new-ui-layout-fixes` พอ release ของต้นทางมีหน้าจอชุดใหม่ ให้ดูว่ายังเบียดไหม ถ้ายังเบียดค่อยหยิบงานนั้นมาใช้
 
 4. ถ้ามี conflict ให้แก้ตามตารางด้านล่าง แล้วรัน:
 
