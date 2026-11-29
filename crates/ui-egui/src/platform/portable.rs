@@ -125,12 +125,12 @@ mod tests {
     /// A macOS app keeps its marker and data beside the `.app`, not inside the signed bundle.
     #[test]
     fn a_mac_app_looks_beside_its_bundle() {
-        let usb = Path::new("/Volumes/USB/PdfCraft TH Portable");
-        assert_eq!(marker_dir(&usb.join("PdfCraft TH.app/Contents/MacOS")), usb);
+        let usb = Path::new("/Volumes/USB/pdfคับ Portable");
+        assert_eq!(marker_dir(&usb.join("pdfคับ.app/Contents/MacOS")), usb);
         assert_eq!(marker_dir(Path::new("C:/Tools/PdfCraft")), Path::new("C:/Tools/PdfCraft"));
         assert_eq!(marker_dir(Path::new("/opt/MacOS")), Path::new("/opt/MacOS"), "only inside a bundle");
         let dir = temp("bundle");
-        let exe = dir.join("PdfCraft TH.app/Contents/MacOS");
+        let exe = dir.join("pdfคับ.app/Contents/MacOS");
         std::fs::create_dir_all(&exe).unwrap();
         std::fs::write(dir.join("portable.txt"), b"").unwrap();
         assert_eq!(resolve(Some(marker_dir(&exe))).dir, Some(dir.join(DATA_DIR)));

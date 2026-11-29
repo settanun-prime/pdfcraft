@@ -1,8 +1,8 @@
 <p align="center">
-  <img alt="PdfCraft TH" src="assets/app-icon/hicolor/256x256/apps/ai.storyteller.pdfcraft.png" width="128" height="128">
+  <img alt="pdfคับ" src="assets/app-icon/hicolor/256x256/apps/ai.storyteller.pdfcraft.png" width="128" height="128">
 </p>
 
-# PdfCraft TH
+# pdfคับ
 
 เวอร์ชันภาษาไทยของ [PdfCraft](https://github.com/storytold/pdfcraft) โปรแกรม PDF โอเพนซอร์สที่เขียนด้วย Rust
 

@@ -1332,7 +1332,10 @@ fn arabic_catalog_stays_logical() {
     needs_catalogs!();
     let ar = arabic();
     assert_eq!(tr(ar, "Save as…"), "حفظ باسم…");
-    assert_eq!(tr(ar, "About PdfCraft"), "حول PdfCraft");
+    assert_eq!(tr(ar, "About PdfCraft"), "حول pdfคับ");
+    // The Thai edition shows its own name; links to the upstream project keep upstream's.
+    assert_eq!(tr(Lang::from_code("th").unwrap(), "About PdfCraft"), "เกี่ยวกับ pdfคับ");
+    assert!(tr(ar, "PdfCraft on GitHub").contains("PdfCraft"), "the upstream GitHub link keeps upstream's name");
     assert_eq!(tr(ar, "Name:"), "الاسم:");
     assert_eq!(tr(ar, "Issued by: "), "صادرة عن: ");
     // Placeholders survive in their logical positions.

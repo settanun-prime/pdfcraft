@@ -94,6 +94,19 @@ PRESENT = [
     (OCR_UI, 'available_for("th")', "the OCR dialog no longer opens on Thai"),
     (OCR_UI, "settings.read_pictures = true", "Edit no longer reads the picture on a page that also has text (a certificate)"),
     (ATTR, 'file = "thai-recognition.onnx"', "the Thai OCR model is no longer fetched"),
+    # The app shows itself as pdfคับ everywhere a person sees its name.
+    ("crates/ui-egui/src/i18n.rs", 'pub const BRAND: &str = "pdfคับ";', "the app's own name is no longer pdfคับ"),
+    ("crates/ui-egui/src/i18n.rs", "brand(s, lang.i18n().t(lang.lang, s))", "translated UI strings say PdfCraft again instead of pdfคับ"),
+    ("crates/ui-egui/src/menus.rs", "APP_NAME: &str = crate::i18n::BRAND", "the app menu (About, Hide, Quit) says PdfCraft again"),
+    (DESKTOP, ".with_title(pdfcraft_ui_egui::i18n::BRAND)", "the window title says PdfCraft again"),
+    (DIALOGS, "RichText::new(crate::i18n::BRAND)", "the About dialog heading says PdfCraft again"),
+    ("packaging/macos/Info.plist.in", "<key>CFBundleName</key>\n  <string>pdfคับ</string>", "the macOS menu bar and Dock say PdfCraft again"),
+    ("packaging/macos/Info.plist.in", "<key>CFBundleDisplayName</key>\n  <string>pdfคับ</string>", "Finder shows the app as PdfCraft again"),
+    ("packaging/macos/package.sh", '"$STAGE/pdfคับ.app"', "the DMG holds PdfCraft.app again"),
+    ("packaging/macos/dmg/generate.py", 'VOLUME = "pdfคับ"', "the DMG layout is for a volume called PdfCraft again; regenerate dmg-layout.DS_Store"),
+    ("packaging/thai/macos-portable.sh", '"$FOLDER/pdfคับ.app"', "the Mac portable zip holds another app name"),
+    ("packaging/thai/windows-exe.ps1", '"$Brand.exe"', "the Windows portable exe has another name"),
+    ("apps/pdfcraft/build.rs", '.set("ProductName", "pdfคับ")', "Windows shows the program as PdfCraft again"),
 ]
 
 

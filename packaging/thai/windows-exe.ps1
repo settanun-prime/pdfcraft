@@ -36,7 +36,9 @@ $Dist = if ($env:DIST) { $env:DIST } else { Join-Path $Root 'dist\release' }
 New-Item -ItemType Directory -Force -Path $Dist | Out-Null
 if (-not $env:PDFCRAFT_BUILD_SHA) { $env:PDFCRAFT_BUILD_SHA = (git -C $Root rev-parse HEAD 2>$null) }
 if (-not $env:PDFCRAFT_BUILD_DATE) { $env:PDFCRAFT_BUILD_DATE = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd') }
-Write-Output "PdfCraft TH $Version for Windows x64"
+# pdfคับ, written with char codes so the script stays ASCII for any PowerShell.
+$Brand = 'pdf' + [char]0x0E04 + [char]0x0E31 + [char]0x0E1A
+Write-Output "$Brand $Version for Windows x64"
 
 Push-Location $Root
 try {
@@ -80,10 +82,10 @@ try {
   # The portable copy: the same exe in a folder with portable.txt, so its settings and OCR models
   # stay in PdfCraftData beside it (crates/ui-egui/src/platform/portable.rs).
   $Stage = Join-Path $Root 'target\thai-package\portable'
-  $Folder = Join-Path $Stage 'PdfCraft TH Portable'
+  $Folder = Join-Path $Stage "$Brand Portable"
   Remove-Item -Recurse -Force $Stage -ErrorAction SilentlyContinue
   New-Item -ItemType Directory -Force -Path $Folder | Out-Null
-  Copy-Item $Exe (Join-Path $Folder 'PdfCraft TH.exe')
+  Copy-Item $Exe (Join-Path $Folder "$Brand.exe")
   Copy-Item (Join-Path $Root 'packaging\thai\portable.txt') (Join-Path $Folder 'portable.txt')
   Copy-Item $Notes (Join-Path $Folder 'licences.txt')
   $Zip = Join-Path $Dist "pdfcraft-$Name-windows-x64-portable.zip"

@@ -1684,10 +1684,10 @@ fn dialog_about(ui: &mut egui::Ui, req: &mut Pending) -> bool {
                 ui.add(
                     egui::Image::from_bytes("bytes://pdfcraft-icon.svg", include_bytes!("../../../assets/app-icon/pdfcraft-small.svg"))
                         .fit_to_exact_size(egui::vec2(40.0, 40.0))
-                        .alt_text("PdfCraft"),
+                        .alt_text(crate::i18n::BRAND),
                 );
                 ui.vertical(|ui| {
-                    ui.label(egui::RichText::new("PdfCraft").font(theme::semibold(20.0)));
+                    ui.label(egui::RichText::new(crate::i18n::BRAND).font(theme::semibold(20.0)));
                     ui.label(crate::i18n::fmt(tl!("Version {v}"), &[("v", &pdfcraft_engine::build_info::version())]));
                 });
             });
@@ -1702,7 +1702,7 @@ fn dialog_about(ui: &mut egui::Ui, req: &mut Pending) -> bool {
             );
             ui.add_space(8.0);
             ui.label(
-                egui::RichText::new("PdfCraft TH, an unofficial Thai edition based on PdfCraft by the ArtCraft team. Not made or endorsed by them.")
+                egui::RichText::new("pdfคับ, an unofficial Thai edition based on PdfCraft by the ArtCraft team. Not made or endorsed by them.")
                     .color(t.text_muted)
                     .small(),
             );

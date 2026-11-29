@@ -544,7 +544,30 @@ pub fn key_name(s: &str) -> &str {
 
 /// Translate an English UI string; unknown strings come back unchanged.
 pub fn tr(lang: Lang, s: &str) -> &str {
-    lang.i18n().t(lang.lang, s)
+    brand(s, lang.i18n().t(lang.lang, s))
+}
+
+/// The name this Thai edition shows for itself (window title, menus, About and every UI string).
+pub const BRAND: &str = "pdfคับ";
+
+/// English keys that name the upstream project itself (its web page and GitHub), which keep the
+/// name PdfCraft: they point at upstream, not at this edition.
+const UPSTREAM_KEYS: [&str; 2] = ["PdfCraft web page", "PdfCraft on GitHub"];
+
+/// `text` (the display text for the English `key`) with the upstream app name replaced by
+/// [`BRAND`]. The few distinct strings that need it are built once and kept for the run.
+pub fn brand<'a>(key: &str, text: &'a str) -> &'a str {
+    if !(text.contains("PdfCraft") || text.contains("PDFCraft")) || UPSTREAM_KEYS.contains(&key) {
+        return text;
+    }
+    static BRANDED: LazyLock<std::sync::Mutex<std::collections::HashMap<String, &'static str>>> = LazyLock::new(Default::default);
+    let mut cache = BRANDED.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    cache.entry(text.to_owned()).or_insert_with(|| Box::leak(text.replace("PdfCraft", BRAND).replace("PDFCraft", BRAND).into_boxed_str()))
+}
+
+/// [`brand`] for an owned string.
+fn brand_owned(text: String) -> String {
+    if text.contains("PdfCraft") || text.contains("PDFCraft") { text.replace("PdfCraft", BRAND).replace("PDFCraft", BRAND) } else { text }
 }
 
 /// How the layers below say their own sentences in the current language.
@@ -560,13 +583,13 @@ pub fn words(wording: &str) -> String {
 
 /// Like [`tr`], for an English string that needs a disambiguating `context`.
 pub fn tr_ctx<'a>(lang: Lang, context: &str, s: &'a str) -> &'a str {
-    lang.i18n().tc(lang.lang, context, s)
+    brand(s, lang.i18n().tc(lang.lang, context, s))
 }
 
 /// A string keyed by its command id, falling back to the translation of the English `label`. Only
 /// PdfCraft's own `@id` rows count ([`own_id`]).
 pub fn tr_id<'a>(lang: Lang, id: &str, label: &'a str) -> &'a str {
-    if own_id(lang, id, label) { lang.i18n().tid(lang.lang, id, label) } else { tr(lang, label) }
+    if own_id(lang, id, label) { brand(label, lang.i18n().tid(lang.lang, id, label)) } else { tr(lang, label) }
 }
 
 /// Whether `lang` has PdfCraft's own `@id` row for `id` ([`Lang::has_own`]: command ids are each
@@ -681,8 +704,8 @@ pub fn command_label(text: &str) -> String {
 pub fn menu_label(id: &str, label: &str) -> String {
     let lang = current();
     match own_id(lang, id, label).then(|| lang.i18n().get(lang.lang, "@id", id)).flatten() {
-        Some(translated) => translated.to_owned(),
-        None => command_label(label),
+        Some(translated) => brand_owned(translated.to_owned()),
+        None => brand_owned(command_label(label)),
     }
 }
 
@@ -690,7 +713,7 @@ pub fn menu_label(id: &str, label: &str) -> String {
 /// The form is the language's CLDR category; `{n}` is written in `0`–`9` without grouping or
 /// isolate marks, as PdfCraft always has.
 pub fn trn(lang: Lang, n: u64, one: &str, other: &str) -> String {
-    lang.i18n().trn_plain(lang.lang, n, one, other)
+    brand_owned(lang.i18n().trn_plain(lang.lang, n, one, other))
 }
 
 /// `name` lowercased with the Latin accents that occur in language names folded away, so a

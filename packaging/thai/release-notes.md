@@ -1,6 +1,6 @@
-# PdfCraft TH
+# pdfคับ
 
-An unofficial Thai edition of PdfCraft, based on PdfCraft by the ArtCraft team. It is not made or
+pdfคับ is an unofficial Thai edition of PdfCraft, based on PdfCraft by the ArtCraft team. It is not made or
 endorsed by them.
 
 ## What is different
@@ -11,7 +11,8 @@ endorsed by them.
   installed (both are open fonts). PDFs that do not embed a Thai font are shown with an installed
   Thai font.
 - Scan & OCR reads Thai as well as English, on your own computer. A scanned page becomes searchable
-  and its text can be copied; the picture of the page stays as it was.
+  and its text can be copied; the picture of the page stays as it was. Thai is read with the
+  OpenThai 2.2 OCR recognition model.
 - No community card, no Discord button and no ArtCraft logos. The app icon is our own: the word pdfคับ on a red page.
 
 ## Downloads
@@ -30,8 +31,8 @@ Mac, right-click the app and choose Open. On Windows, choose More info, then Run
 
 ## Known limits
 
-- OCR makes text searchable, not editable. It can misread letters, especially ข as บ on small print,
-  so check names before you rely on them.
+- OCR makes text searchable, not editable. It can still misread letters, and tone marks on small
+  print, so check names before you rely on them.
 - The Windows build is made by GitHub's servers and has not been tried by hand on a Windows PC yet.
 - Writing Thai into a PDF needs Sarabun or Noto Sans Thai to be installed.
 

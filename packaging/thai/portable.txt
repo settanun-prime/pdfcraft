@@ -1,4 +1,4 @@
-PdfCraft TH, portable copy / ฉบับพกพา
+pdfคับ, portable copy / ฉบับพกพา
 
 This file turns on portable mode. Keep it in the same folder as the program. Settings, recent
 files, crash-recovery copies and the OCR models are then kept in the PdfCraftData folder next to
@@ -14,4 +14,4 @@ its settings in your user folder instead and says so.
 Mac: macOS runs a downloaded app from a hidden read-only copy until it is moved, so portable mode
 stays off the first time. Move the folder (in Finder) once, or run in Terminal:
 Mac: macOS เปิดแอปที่เพิ่งดาวน์โหลดจากสำเนาที่เขียนไม่ได้ ให้ย้ายโฟลเดอร์นี้ใน Finder หนึ่งครั้ง หรือรัน
-  xattr -dr com.apple.quarantine "PdfCraft TH Portable"
+  xattr -dr com.apple.quarantine "pdfคับ Portable"

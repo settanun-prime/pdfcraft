@@ -156,7 +156,7 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           v="${TAG#thai-v}"
-          title="PdfCraft TH ${v%-*} (th.${v##*-})"
+          title="pdfคับ ${v%-*} (th.${v##*-})"
           gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --dir files
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --prerelease \
             --title "$title" --notes-file packaging/thai/release-notes.md files/*/*
